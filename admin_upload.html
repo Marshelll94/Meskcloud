@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8" />
+    <title>Upload de Músicas - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+<body>
+    <header>
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo MK Cloud" width="90" />
+        <h1>Enviar novas músicas</h1>
+    </header>
+
+    <main>
+        <form method="post" enctype="multipart/form-data" aria-label="Formulário para upload de músicas">
+            <label for="arquivos">Selecione os arquivos de música:</label><br />
+            <input type="file" id="arquivos" name="arquivos" multiple required />
+            <button type="submit">Enviar</button>
+        </form>
+        <p><a href="{{ url_for('admin_dashboard') }}">Voltar para o Dashboard</a></p>
+    </main>
+</body>
+</html>

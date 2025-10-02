@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <title>Dashboard - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <header>
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" width="90">
+        <h1>Dashboard do Administrador</h1>
+        <p>Bem-vindo, Admin! Aqui estão as músicas disponíveis:</p>
+    </header>
+
+    <section>
+        {% if songs %}
+            <ul>
+                {% for song in songs %}
+                    <li>
+                        <p>{{ song }}</p>
+                        <audio controls>
+                            <source src="{{ url_for('static', filename='musicas/' ~ song) }}" type="audio/mpeg">
+                            Seu navegador não suporta o elemento de áudio.
+                        </audio>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhuma música disponível.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('admin_upload') }}">Enviar nova música</a></p>
+        <p><a href="{{ url_for('logout') }}">Sair</a></p>
+        <p><a href="javascript:history.back()">← Voltar</a></p>
+    </section>
+
+    <section>
+        <h2>Usuários cadastrados</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Prazo de Acesso</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in usuarios %}
+                <tr>
+                    <td>{{ user.nome }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.prazo_acesso.strftime('%d/%m/%Y') if user.prazo_acesso else 'Indefinido' }}</td>
+                    <td>
+                        {% if user.email != 'admin@mkcloud.com' %}
+                        <form action="{{ url_for('remover_usuario', id=user.id) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja remover este usuário?');">
+                            <button type="submit">Remover</button>
+                        </form>
+                        {% else %}
+                        <em>Administrador</em>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </section>
+
+</body>
+</html>

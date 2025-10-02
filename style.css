@@ -1,0 +1,104 @@
+/* Estilizando o corpo da página */
+body {
+    background-color: #FFFFFF;
+    font-family: Arial, sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+/* Logo - Centralizando e ajustando formato retangular */
+.logo-container {
+    display: flex;
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    height: 100vh; /* Ajuste conforme necessário */
+}
+
+.logo {
+    width: 10cm;  /* Define a largura da logo para 10cm */
+    height: 5cm;  /* Define a altura da logo para manter o formato retangular */
+    display: block;
+    margin: 0 auto; /* Centraliza horizontalmente */
+}
+
+/* Centralizando conteúdo */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1); /* Sombras mais suaves */
+}
+
+/* Estilizando títulos */
+h1 {
+    color: #cc0000;
+    text-align: center;
+    font-size: 2em; /* Ajuste do tamanho do título */
+}
+
+/* Estilizando botões */
+button, .btn {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    text-align: center;
+}
+
+button:hover, .btn:hover {
+    background-color: #0056b3;
+}
+
+/* Estilizando listas de músicas */
+ul {
+    list-style: none;
+    padding: 0;
+}
+
+li {
+    background-color: #fff;
+    padding: 10px;
+    margin-bottom: 5px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilizando o player de áudio */
+audio {
+    width: 100%;
+    margin-top: 5px;
+}
+
+/* Links */
+a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+/* Responsividade - Ajustes para dispositivos menores */
+@media (max-width: 768px) {
+    .container {
+        padding: 15px;
+        max-width: 100%;
+    }
+
+    h1 {
+        font-size: 1.5em;
+    }
+
+    .logo {
+        width: 60px;  /* Ajuste a largura da logo para telas menores */
+        height: auto; /* Ajuste a altura automaticamente para manter as proporções */
+    }
+}

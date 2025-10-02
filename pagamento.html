@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagamento</title>
+    <script src="https://cdn.rawgit.com/davidshimjs/qrcodejs/gh-pages/qrcode.min.js"></script>
+</head>
+<body>
+    <h1>Renovação de Acesso</h1>
+    <p>Seu acesso expirou. Realize o pagamento para renovar por mais 30 dias.</p>
+    <button onclick="gerarQRCode()">Gerar QR Code</button>
+    <div id="qr_code"></div>
+
+    <script>
+        function gerarQRCode() {
+            fetch('/gerar_qr_code')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.qr_data) {
+                        // Gerar o QR Code usando a biblioteca QRCode.js
+                        var qrCodeContainer = document.getElementById('qr_code');
+                        qrCodeContainer.innerHTML = '';  // Limpa qualquer QR Code anterior
+                        new QRCode(qrCodeContainer, data.qr_data);  // Gera o QR Code
+                    } else {
+                        document.getElementById('qr_code').innerHTML = '<p>Erro ao gerar QR Code.</p>';
+                    }
+                });
+        }
+    </script>
+</body>
+</html>

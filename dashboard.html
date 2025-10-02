@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" width="90">
+        <h1>Playlist de Músicas</h1>
+    </header>
+
+    <div class="container">
+        {% if songs %}
+            <ul>
+                {% for song in songs %}
+                    <li>
+                        <p>{{ song }}</p>
+                        <audio controls>
+                            <source src="{{ url_for('static', filename='musicas/' ~ song) }}" type="audio/mpeg">
+                            Seu navegador não suporta o elemento de áudio. Por favor, use um navegador moderno.
+                        </audio>
+                    </li>
+                {% endfor %}
+            </ul>
+        {% else %}
+            <p>Nenhuma música disponível.</p>
+        {% endif %}
+
+        <a href="{{ url_for('logout') }}" class="btn">Sair</a>
+    </div>
+</body>
+</html>

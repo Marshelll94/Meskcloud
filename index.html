@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Início - MESK CLOUD</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <header>
+        <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo MESK CLOUD" width="90">
+    </header>
+
+    <div class="container">
+        <h1>Bem-vindo à MESK CLOUD</h1>
+        <div>
+            <a href="{{ url_for('cadastro') }}">Cadastrar</a> |
+            <a href="{{ url_for('login') }}">Login</a>
+        </div>
+    </div>
+</body>
+</html>
